@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tina's Eatery POS - Settings</title>
+    <link rel="stylesheet" href="/MIDTERMPROJECT/settings/settings.css" />
+    <link rel="stylesheet" href="/MIDTERMPROJECT/navigation.css" />
+  </head>
+
+  <body>
+    <div class="pos-container">
+      <aside class="sidebar">
+        <h2>Tina's Eatery</h2>
+        <nav>
+            <a class="navbutton" href="/MIDTERMPROJECT/home/favorites/favorites.php">
+                <button>HOME</button>
+            </a>
+            <a class="navbutton" href="/MIDTERMPROJECT/orders/orders.php">
+                <button>ORDERS</button>
+            </a>
+            <a class="navbutton" href="/MIDTERMPROJECT/settings/settings.html">
+                <button>SETTINGS</button>
+            </a>
+        </nav>
+    </aside>
+
+      <!-- Main Content Section -->
+      <main class="main-section">
+        <div class="settings-container">
+          <h2>Edit Profile</h2>
+
+          <!-- Profile Section -->
+          <div class="profile-section">
+            <div class="profile-header">
+              <img
+                src="/MIDTERMPROJECT/assets/rensonDP.jpg"
+                alt="Profile Picture"
+                class="profile-pic"
+              />
+              <div>
+                <button class="upload-btn">Upload new photo</button>
+                <p class="photo-info">
+                  At least 800×800 px recommended. JPG or PNG is allowed.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Personal Info -->
+          <div class="section">
+            <div class="section-title">Personal Info</div>
+            <div class="info-card">
+              <div class="info-group">
+                <div class="info-label">Full Name</div>
+                <div class="info-value">Ronald Richards</div>
+              </div>
+              <div class="info-group">
+                <div class="info-label">Email</div>
+                <div class="info-value">RonaldRich@example.com</div>
+              </div>
+              <div class="info-group">
+                <div class="info-label">Phone</div>
+                <div class="info-value">(219) 555-0114</div>
+              </div>
+              <button class="edit-btn">Edit</button>
+            </div>
+          </div>
+
+          <!-- Location Section -->
+          <div class="section">
+            <div class="section-title">Location</div>
+            <div class="location-container">
+              <input type="text" value="California" />
+              <button class="save-btn">Save changes</button>
+            </div>
+          </div>
+
+          <!-- Bio Section -->
+          <div class="section">
+            <div class="section-title">Bio</div>
+            <div class="bio-container">
+              <textarea rows="5">
+Hi 👋, I'm Ronald, a passionate UX designer with 10 years of experience in creating intuitive and user-centered digital experiences.</textarea
+              >
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>

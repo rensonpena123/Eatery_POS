@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tina's Eatery POS</title>
+  <link rel="stylesheet" href="favorites.css" />
+  <link rel="stylesheet" href="../../navigation.css" />
+</head>
+
+<body>
+  <div class="pos-container">
+    <aside class="sidebar">
+      <h2>Tina's Eatery</h2>
+      <nav>
+          <a class="navbutton" href="/MIDTERMPROJECT/home/favorites/favorites.html"
+            ><button>HOME</button></a
+          >
+          
+          <a class="navbutton" href="/MIDTERMPROJECT/orders/orders.html"
+            ><button>ORDERS</button></a
+          >
+          
+          <a class="navbutton" href="/MIDTERMPROJECT/settings/settings.html"
+            ><button>SETTINGS</button></a
+          >
+        </nav>
+    </aside>
+
+    <main class="main-section">
+      <div class="top-bar">
+        <input type="text" placeholder="Search products..." />
+        <button class="select-table">Select Table</button>
+      </div>
+
+      <div class="menu-tabs">
+        <a href="/home/favorites/favorites.html"><button class="active">Favorites</button></a>
+        <a href="/home/starters/starters.html"><button>Starters</button></a>
+        <a href="/home/breakfast/breakfast.html"><button>Breakfast</button></a>
+        <a href="/home/lunch/lunch.html"><button>Lunch</button></a>
+        <a href="/home/dinner/dinner.html"><button>Dinner</button></a>
+        <a href="/home/deserts/deserts.html"><button>Deserts</button></a>
+        <a href="/home/beverages/beverages.html"><button>Beverages</button></a>
+      </div>
+
+      <div class="product-grid">
+        <div class="product-card" onclick="addToOrder('Chicken Tonkatsu', 330)">
+          <img src="/MIDTERMPROJECT/assets/Katsu.jpg" alt="Tonkatsu" />
+          <p>Chicken Tonkatsu</p>
+          <span>₱330</span>
+        </div>
+        <div class="product-card" onclick="addToOrder('Tempura Moriawase', 360)">
+          <img src="/MIDTERMPROJECT/assets/tempuraMoria.jpeg" alt="Udon" />
+          <p>Tempura Moriawase</p>
+          <span>₱360</span>
+        </div>
+        <div class="product-card" onclick="addToOrder('Sushi & Sashimi Platter', 450)">
+          <img src="/MIDTERMPROJECT/assets/sushi_platter.jpg" alt="Sushi" />
+          <p>Sushi & Sashimi Platter</p>
+          <span>₱450</span>
+        </div>
+        <div class="product-card" onclick="addToOrder('Gyoza', 170)">
+          <img src="/MIDTERMPROJECT/assets/gyoza.jpg" alt="Gyoza" />
+          <p>Gyoza</p>
+          <span>₱170</span>
+        </div>
+        <div class="product-card" onclick="addToOrder('Ramen', 350)">
+          <img src="/MIDTERMPROJECT/assets/Ramen.jpg" alt="Ramen" />
+          <p>Ramen</p>
+          <span>₱350</span>
+        </div>
+        <div class="product-card" onclick="addToOrder('Okonomiyaki', 300)">
+          <img src="/MIDTERMPROJECT/assets/okonomiyaki.jpg" alt="Okonomiyaki" />
+          <p>Okonomiyaki</p>
+          <span>₱300</span>
+        </div>
+        <div class="product-card" onclick="addToOrder('Takoyaki', 120)">
+          <img src="/MIDTERMPROJECT/assets/takoyaki.png" alt="Takoyaki" />
+          <p>Takoyaki</p>
+          <span>₱120</span>
+        </div>
+        <div class="product-card" onclick="addToOrder('Karaage', 250)">
+          <img src="/MIDTERMPROJECT/assets/karaage.jpg" alt="Karaage" />
+          <p>Karaage</p>
+          <span>₱250</span>
+        </div>
+        <div class="product-card" onclick="addToOrder('Ebi Tempura', 400)">
+          <img src="/MIDTERMPROJECT/assets/tempura.jpeg" alt="Tempura" />
+          <p>Ebi Tempura</p>
+          <span>₱400</span>
+        </div>
+        <div class="product-card" onclick="addToOrder('California Roll', 200)">
+          <img src="/MIDTERMPROJECT/assets/california_roll.jpg" alt="California Roll" />
+          <p>California Roll</p>
+          <span>₱200</span>
+        </div>
+        <div class="product-card" onclick="addToOrder('Tori Teriyaki', 280)">
+          <img src="/MIDTERMPROJECT/assets/tori_teriyaki.jpg" alt="Tori Teriyaki" />
+          <p>Tori Teriyaki</p>
+          <span>₱280</span>
+        </div>
+        <div class="product-card" onclick="addToOrder('Spicy Tuna Roll', 250)">
+          <img src="/MIDTERMPROJECT/assets/spicy_tuna_roll.jpg" alt="Spicy Tuna Roll" />
+          <p>Spicy Tuna Roll</p>
+          <span>₱250</span>
+        </div>
+      </div>
+    </main>
+
+    <!-- Order Section (Right Side) -->
+    <section class="order-section">
+      <div class="add-customer">
+        <button id = "add-customer-btn">+ Add Customer</button>
+      </div>
+
+      <div class="order-items" id="order-items"></div>
+
+      <div class="order-summary">
+        <div>Subtotal: <span id="subtotal">₱0.00</span></div>
+        <div>Tax (12%): <span id="tax">₱0.00</span></div>
+        <div class="total">Payable Amount: <span id="total">₱0.00</span></div>
+      </div>
+
+      <div class="order-actions">
+        <button class="hold">Hold Order</button>
+        <button class="proceed" onclick="proceedOrder()">Proceed</button>
+      </div>
+    </section>
+  </div>
+
+  <!-- JavaScript for Dynamic Order Handling -->
+  <script>
+    let orderItems = [];
+    let subtotal = 0;
+    let customerName = 'Walk-in'; // Default value
+
+    document.getElementById('add-customer-btn').addEventListener('click', () => {
+      const choice = confirm("Click OK for 'Walk-in' or Cancel to enter the customer's name.");
+      if (choice) {
+        customerName = 'Walk-in';
+        alert('Customer set as Walk-in.');
+      } else {
+        const name = prompt('Enter Customer Name:');
+        if (name) {
+          customerName = name;
+          let customers = JSON.parse(localStorage.getItem('customers')) || [];
+          customers.push(name);
+          localStorage.setItem('customers', JSON.stringify(customers));
+          alert(`${name} added successfully!`);
+        } else {
+          customerName = 'Walk-in';
+          alert('Customer set as Walk-in.');
+        }
+      }
+    });
+
+    function addToOrder(name, price) {
+      // Check if item already exists
+      const existingItem = orderItems.find((item) => item.name === name);
+      if (existingItem) {
+        existingItem.quantity++;
+      } else {
+        orderItems.push({ name, price, quantity: 1 });
+      }
+
+      updateOrderSection();
+    }
+
+    function updateOrderSection() {
+      const orderList = document.getElementById("order-items");
+      orderList.innerHTML = "";
+
+      subtotal = 0;
+      orderItems.forEach((item) => {
+        subtotal += item.price * item.quantity;
+        orderList.innerHTML += `
+            <div class="order-item">
+              ${item.quantity} x ${item.name} - ₱${item.price * item.quantity}
+            </div>
+          `;
+      });
+
+      // Calculate tax and total
+      const tax = subtotal * 0.12;
+      const total = subtotal + tax;
+
+      // Update values in order summary
+      document.getElementById("subtotal").innerText = `₱${subtotal.toFixed(
+        2
+      )}`;
+      document.getElementById("tax").innerText = `₱${tax.toFixed(2)}`;
+      document.getElementById("total").innerText = `₱${total.toFixed(2)}`;
+    }
+
+    function proceedOrder() {
+      if (orderItems.length === 0) {
+        alert("No items to proceed!");
+        return;
+      }
+
+      // Simulate order processing
+      /*alert(
+        `Order successfully placed! Total: ₱${(
+          subtotal +
+          subtotal * 0.12
+        ).toFixed(2)}`
+      );*/
+
+      const tax = subtotal * 0.12;
+const total = subtotal + tax;
+
+      // Save each product to PHPMyAdmin
+      orderItems.forEach(item => {
+        fetch('submit_order.php', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+          body: `customer_name=${encodeURIComponent(customerName)}&product_name=${encodeURIComponent(item.name)}&quantity=${item.quantity}&price=${item.price}&subtotal=${subtotal}&tax=${tax}&total=${total}`
+        })
+        .then(response => response.text())
+        .then(data => console.log(data))
+        .catch(error => console.error('Error:', error));
+      });
+
+      alert(`Order saved! Total: ₱${total.toFixed(2)}`);
+
+
+      // Clear order and reset interface
+      orderItems = [];
+      updateOrderSection();
+
+      // Redirect to Orders tab after order completion
+      window.location.href = "/MIDTERMPROJECT/orders/orders.html";
+    }
+  </script>
+</body>
+
+</html>

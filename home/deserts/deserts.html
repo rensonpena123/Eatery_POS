@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tina's Eatery POS</title>
+    <link rel="stylesheet" href="deserts.css" />
+    <link rel="stylesheet" href="/navigation.css" />
+  </head>
+
+  <body>
+    <div class="pos-container">
+      <aside class="sidebar">
+        <h2>Tina's Eatery</h2>
+        <nav>
+          <a class="navbutton" href="/home/favorites/favorites.html"
+            ><button>HOME</button></a
+          >
+
+          <a class="navbutton" href="/orders/orders.html"
+            ><button>ORDERS</button></a
+          >
+
+          <a class="navbutton" href="/settings/settings.html"
+            ><button>SETTINGS</button></a
+          >
+        </nav>
+      </aside>
+
+      <main class="main-section">
+        <div class="top-bar">
+          <input type="text" placeholder="Search products..." />
+          <button class="select-table">Select Table</button>
+        </div>
+
+        <div class="menu-tabs">
+          <a href="/home/favorites/favorites.html"
+            ><button>Favorites</button></a
+          >
+          <a href="/home/starters/starters.html"><button>Starters</button></a>
+          <a href="/home/breakfast/breakfast.html"
+            ><button>Breakfast</button></a
+          >
+          <a href="/home/lunch/lunch.html"><button>Lunch</button></a>
+          <a href="/home/dinner/dinner.html"><button>Dinner</button></a>
+          <a href="/home/deserts/deserts.html"
+            ><button class="active">Deserts</button></a
+          >
+          <a href="/home/beverages/beverages.html"
+            ><button>Beverages</button></a
+          >
+        </div>
+
+        <div class="product-grid">
+          <div
+            class="product-card"
+            onclick="addToOrder('Mochi Ice Cream', 120)"
+          >
+            <img src="/assets/mochi_ice_cream.jpg" alt="Mochi Ice Cream" />
+            <p>Mochi Ice Cream</p>
+            <span>₱120</span>
+          </div>
+          <div class="product-card" onclick="addToOrder('Dorayaki', 100)">
+            <img src="/assets/dorayaki.jpg" alt="Dorayaki" />
+            <p>Dorayaki</p>
+            <span>₱100</span>
+          </div>
+          <div
+            class="product-card"
+            onclick="addToOrder('Matcha Cheesecake', 180)"
+          >
+            <img src="/assets/matcha_cheesecake.jpg" alt="Matcha Cheesecake" />
+            <p>Matcha Cheesecake</p>
+            <span>₱180</span>
+          </div>
+          <div class="product-card" onclick="addToOrder('Taiyaki', 120)">
+            <img src="/assets/taiyaki.jpg" alt="Taiyaki" />
+            <p>Taiyaki</p>
+            <span>₱120</span>
+          </div>
+          <div class="product-card" onclick="addToOrder('Yuzu Sorbet', 150)">
+            <img src="/assets/yuzu_sorbet.jpg" alt="Yuzu Sorbet" />
+            <p>Yuzu Sorbet</p>
+            <span>₱150</span>
+          </div>
+          <div class="product-card" onclick="addToOrder('Anmitsu', 180)">
+            <img src="/assets/anmitsu.jpg" alt="Anmitsu" />
+            <p>Anmitsu</p>
+            <span>₱180</span>
+          </div>
+          <div
+            class="product-card"
+            onclick="addToOrder('Hojicha Ice Cream', 120)"
+          >
+            <img src="/assets/hojicha_ice_cream.jpg" alt="Hojicha Ice Cream" />
+            <p>Hojicha Ice Cream</p>
+            <span>₱120</span>
+          </div>
+          <div class="product-card" onclick="addToOrder('Kakigori', 150)">
+            <img src="/assets/kakigori.jpg" alt="Kakigori" />
+            <p>Kakigori</p>
+            <span>₱150</span>
+          </div>
+          <div class="product-card" onclick="addToOrder('Warabi Mochi', 120)">
+            <img src="/assets/warabi_mochi.jpg" alt="Warabi Mochi" />
+            <p>Warabi Mochi</p>
+            <span>₱120</span>
+          </div>
+          <div class="product-card" onclick="addToOrder('Castella Cake', 100)">
+            <img src="/assets/castella_cake.jpg" alt="Castella Cake" />
+            <p>Castella Cake</p>
+            <span>₱100</span>
+          </div>
+          <div class="product-card" onclick="addToOrder('Melon Pan', 80)">
+            <img src="/assets/melon_pan.jpg" alt="Melon Pan" />
+            <p>Melon Pan</p>
+            <span>₱80</span>
+          </div>
+          <div
+            class="product-card"
+            onclick="addToOrder('Sweet Potato Yokan', 120)"
+          >
+            <img
+              src="/assets/sweet_potato_yokan.jpg"
+              alt="Sweet Potato Yokan"
+            />
+            <p>Sweet Potato Yokan</p>
+            <span>₱120</span>
+          </div>
+        </div>
+      </main>
+
+      <!-- Add Customer Modal -->
+      <div id="customer-modal" class="modal">
+        <div class="modal-content">
+          <span class="close" onclick="closeModal()">&times;</span>
+          <h2>Add Customer</h2>
+          <input
+            type="text"
+            id="customer-name"
+            placeholder="Enter customer name"
+          />
+          <button onclick="saveCustomer()">Add Customer</button>
+        </div>
+      </div>
+
+      <!-- Customer Name Display -->
+      <div class="customer-name" id="customer-display" style="display: none">
+        <strong>Customer:</strong> <span id="customer-info"></span>
+      </div>
+
+      <!-- Updated Order Section (Right Side) -->
+      <section class="order-section">
+        <div class="add-customer">
+          <button onclick="openModal()">+ Add Customer</button>
+        </div>
+
+        <div class="order-items" id="order-items"></div>
+
+        <div class="order-summary">
+          <div>Subtotal: <span id="subtotal">₱0.00</span></div>
+          <div>Tax (12%): <span id="tax">₱0.00</span></div>
+          <div class="total">Payable Amount: <span id="total">₱0.00</span></div>
+        </div>
+
+        <div class="order-actions">
+          <button class="hold">Hold Order</button>
+          <button class="cancel" onclick="cancelOrder()">Cancel Order</button>
+          <button class="proceed" onclick="proceedOrder()">Proceed</button>
+        </div>
+      </section>
+
+      <!-- JavaScript for Dynamic Order Handling -->
+      <script src="/bill.js"></script>
+    </div>
+  </body>
+</html>

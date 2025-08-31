@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tina's Eatery POS</title>
+    <link rel="stylesheet" href="dinner.css" />
+    <link rel="stylesheet" href="/navigation.css" />
+  </head>
+
+  <body>
+    <div class="pos-container">
+      <aside class="sidebar">
+        <h2>Tina's Eatery</h2>
+        <nav>
+          <a class="navbutton" href="/home/favorites/favorites.html"
+            ><button>HOME</button></a
+          >
+
+          <a class="navbutton" href="/orders/orders.html"
+            ><button>ORDERS</button></a
+          >
+
+          <a class="navbutton" href="/settings/settings.html"
+            ><button>SETTINGS</button></a
+          >
+        </nav>
+      </aside>
+
+      <main class="main-section">
+        <div class="top-bar">
+          <input type="text" placeholder="Search products..." />
+          <button class="select-table">Select Table</button>
+        </div>
+
+        <div class="menu-tabs">
+          <a href="/home/favorites/favorites.html"
+            ><button>Favorites</button></a
+          >
+          <a href="/home/starters/starters.html"><button>Starters</button></a>
+          <a href="/home/breakfast/breakfast.html"
+            ><button>Breakfast</button></a
+          >
+          <a href="/home/lunch/lunch.html"><button>Lunch</button></a>
+          <a href="/home/dinner/dinner.html"
+            ><button class="active">Dinner</button></a
+          >
+          <a href="/home/deserts/deserts.html"><button>Deserts</button></a>
+          <a href="/home/beverages/beverages.html"
+            ><button>Beverages</button></a
+          >
+        </div>
+
+        <div class="product-grid">
+          <div class="product-card" onclick="addToOrder('Shabu-Shabu', 1100)">
+            <img src="/assets/shabu_shabu.jpg" alt="Shabu-Shabu" />
+            <p>Shabu-Shabu</p>
+            <span>₱1100</span>
+          </div>
+          <div class="product-card" onclick="addToOrder('Sukiyaki', 700)">
+            <img src="/assets/sukiyaki.jpg" alt="Sukiyaki" />
+            <p>Sukiyaki</p>
+            <span>₱700</span>
+          </div>
+          <div class="product-card" onclick="addToOrder('Unagi Kabayaki', 600)">
+            <img src="/assets/unagi_kabayaki.jpg" alt="Unagi Kabayaki" />
+            <p>Unagi Kabayaki</p>
+            <span>₱600</span>
+          </div>
+          <div class="product-card" onclick="addToOrder('Yakiniku', 600)">
+            <img src="/assets/yakiniku.jpg" alt="Yakiniku" />
+            <p>Yakiniku</p>
+            <span>₱600</span>
+          </div>
+          <div class="product-card" onclick="addToOrder('Kaiseki', 1500)">
+            <img src="/assets/kaiseki.jpg" alt="Kaiseki" />
+            <p>Kaiseki</p>
+            <span>₱1500</span>
+          </div>
+          <div class="product-card" onclick="addToOrder('Nabe', 700)">
+            <img src="/assets/nabe.jpg" alt="Nabe" />
+            <p>Nabe</p>
+            <span>₱700</span>
+          </div>
+          <div class="product-card" onclick="addToOrder('Tori Karaage', 250)">
+            <img src="/assets/karaage.jpg" alt="Tori Karaage" />
+            <p>Tori Karaage</p>
+            <span>₱250</span>
+          </div>
+          <div class="product-card" onclick="addToOrder('Hamachi Kama', 500)">
+            <img src="/assets/hamachi_kama.jpg" alt="Hamachi Kama" />
+            <p>Hamachi Kama</p>
+            <span>₱500</span>
+          </div>
+          <div
+            class="product-card"
+            onclick="addToOrder('Gindara Saikyo Yaki', 600)"
+          >
+            <img src="/assets/gindara_saikyo.jpg" alt="Gindara Saikyo Yaki" />
+            <p>Gindara Saikyo Yaki</p>
+            <span>₱600</span>
+          </div>
+          <div class="product-card" onclick="addToOrder('Saba Shioyaki', 350)">
+            <img src="/assets/saba_shioyaki.jpg" alt="Saba Shioyaki" />
+            <p>Saba Shioyaki</p>
+            <span>₱350</span>
+          </div>
+          <div class="product-card" onclick="addToOrder('Teppanyaki', 600)">
+            <img src="/assets/teppanyaki.jpg" alt="Teppanyaki" />
+            <p>Teppanyaki</p>
+            <span>₱600</span>
+          </div>
+          <div class="product-card" onclick="addToOrder('Donburi', 300)">
+            <img src="/assets/donburi.jpg" alt="Donburi" />
+            <p>Donburi</p>
+            <span>₱300</span>
+          </div>
+        </div>
+      </main>
+
+      <!-- Add Customer Modal -->
+      <div id="customer-modal" class="modal">
+        <div class="modal-content">
+          <span class="close" onclick="closeModal()">&times;</span>
+          <h2>Add Customer</h2>
+          <input
+            type="text"
+            id="customer-name"
+            placeholder="Enter customer name"
+          />
+          <button onclick="saveCustomer()">Add Customer</button>
+        </div>
+      </div>
+
+      <!-- Customer Name Display -->
+      <div class="customer-name" id="customer-display" style="display: none">
+        <strong>Customer:</strong> <span id="customer-info"></span>
+      </div>
+
+      <!-- Updated Order Section (Right Side) -->
+      <section class="order-section">
+        <div class="add-customer">
+          <button onclick="openModal()">+ Add Customer</button>
+        </div>
+
+        <div class="order-items" id="order-items"></div>
+
+        <div class="order-summary">
+          <div>Subtotal: <span id="subtotal">₱0.00</span></div>
+          <div>Tax (12%): <span id="tax">₱0.00</span></div>
+          <div class="total">Payable Amount: <span id="total">₱0.00</span></div>
+        </div>
+
+        <div class="order-actions">
+          <button class="hold">Hold Order</button>
+          <button class="cancel" onclick="cancelOrder()">Cancel Order</button>
+          <button class="proceed" onclick="proceedOrder()">Proceed</button>
+        </div>
+      </section>
+
+      <!-- JavaScript for Dynamic Order Handling -->
+      <script src="/bill.js"></script>
+    </div>
+  </body>
+</html>

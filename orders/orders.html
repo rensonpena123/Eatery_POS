@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Orders - Tina's Eatery POS</title>
+    <link rel="stylesheet" href="orders.css" />
+    <link rel="stylesheet" href="/navigation.css" />
+  </head>
+
+  <body>
+    <div class="pos-container">
+      <aside class="sidebar">
+        <h2>Tina's Eatery</h2>
+        <nav>
+          <a class="navbutton" href="/home/favorites/favorites.html"
+            ><button>HOME</button></a
+          >
+          <a class="navbutton" href="/orders/orders.html"
+            ><button class="active">ORDERS</button></a
+          >
+          <a class="navbutton" href="/settings/settings.html"
+            ><button>SETTINGS</button></a
+          >
+        </nav>
+      </aside>
+
+      <main class="main-section">
+        <div class="top-bar">
+          <h2>Orders</h2>
+          <input
+            type="text"
+            id="search-input"
+            placeholder="Search a name, order, etc"
+            onkeyup="searchOrders()"
+          />
+        </div>
+
+        <div class="filter-buttons">
+          <button class="filter active" onclick="filterOrders('all')">
+            All
+          </button>
+          <button class="filter" onclick="filterOrders('process')">
+            On Process
+          </button>
+          <button class="filter" onclick="filterOrders('completed')">
+            Completed
+          </button>
+        </div>
+
+        <div id="orders-container" class="orders-grid"></div>
+      </main>
+    </div>
+
+    <script>
+      // ✅ Load orders from localStorage on page load
+      window.onload = function () {
+        const orders = JSON.parse(localStorage.getItem("orders")) || [];
+        displayOrders(orders);
+      };
+
+      // ✅ Display orders dynamically based on status
+      function displayOrders(orders, status = "all") {
+        const orderContainer = document.getElementById("orders-container");
+        orderContainer.innerHTML = "";
+
+        // ✅ Filter orders based on status
+        const filteredOrders =
+          status === "all"
+            ? orders
+            : orders.filter(
+                (order) => order.status === status || !order.status
+              );
+
+        if (filteredOrders.length === 0) {
+          orderContainer.innerHTML = `<p>No orders found.</p>`;
+          return;
+        }
+
+        filteredOrders.forEach((order) => {
+          orderContainer.innerHTML += `
+            <div class="order-card" data-id="${order.orderId}">
+              <div class="order-header">
+                <h3>${order.customer}</h3>
+                <span class="status ${
+                  order.status === "process"
+                    ? "process"
+                    : order.status === "completed"
+                    ? "completed"
+                    : "ready"
+                }">${capitalize(order.status)}</span>
+              </div>
+              <p><strong>Order #${order.orderId}</strong> / Dine In</p>
+              <p>${new Date(order.timestamp).toLocaleString()}</p>
+              <hr />
+              <div class="order-items">
+                ${order.items
+                  .map(
+                    (item) =>
+                      `<div class="item-row">${item.quantity} x ${
+                        item.name
+                      } - ₱${(item.price * item.quantity).toFixed(2)}</div>`
+                  )
+                  .join("")}
+              </div>
+              <hr />
+              <div class="order-summary">
+                <div>Subtotal: <strong>₱${order.subtotal.toFixed(
+                  2
+                )}</strong></div>
+                <div>Tax (12%): <strong>₱${order.tax.toFixed(2)}</strong></div>
+                <div>Total: <strong>₱${order.total.toFixed(2)}</strong></div>
+              </div>
+              <div class="order-actions">
+                <button class="details" onclick="seeDetails(${order.orderId})">
+                  See Details
+                </button>
+                ${
+                  order.status === "process"
+                    ? `<button class="pay" onclick="payBill(${order.orderId})">
+                  Pay Bills
+                </button>`
+                    : ""
+                }
+              </div>
+            </div>
+          `;
+        });
+      }
+
+      // ✅ Filter orders by status
+      function filterOrders(status) {
+        const orders = JSON.parse(localStorage.getItem("orders")) || [];
+        displayOrders(orders, status);
+      }
+
+      // ✅ Show order details properly
+      function seeDetails(orderId) {
+        const orders = JSON.parse(localStorage.getItem("orders")) || [];
+        const order = orders.find((order) => order.orderId === orderId);
+
+        if (order) {
+          let details = `
+            Customer: ${order.customer}\n
+            Order #${order.orderId}\n
+            Date: ${new Date(order.timestamp).toLocaleString()}\n
+            Items:\n
+          `;
+
+          order.items.forEach((item) => {
+            details += `${item.quantity} x ${item.name} - ₱${(
+              item.price * item.quantity
+            ).toFixed(2)}\n`;
+          });
+
+          details += `
+            Subtotal: ₱${order.subtotal.toFixed(2)}\n
+            Tax (12%): ₱${order.tax.toFixed(2)}\n
+            Total: ₱${order.total.toFixed(2)}
+          `;
+
+          alert(details);
+        } else {
+          alert("Order not found.");
+        }
+      }
+
+      // ✅ Pay Bill and Mark as Completed
+      function payBill(orderId) {
+        let orders = JSON.parse(localStorage.getItem("orders")) || [];
+        const index = orders.findIndex((order) => order.orderId === orderId);
+
+        if (index !== -1) {
+          orders[index].status = "completed"; // ✅ Mark as completed
+          localStorage.setItem("orders", JSON.stringify(orders));
+          displayOrders(orders);
+          alert(`Order #${orderId} has been marked as completed.`);
+        } else {
+          alert("Order not found.");
+        }
+      }
+
+      // ✅ Search for orders by customer name or order ID
+      function searchOrders() {
+        const query = document
+          .getElementById("search-input")
+          .value.toLowerCase();
+        const orders = JSON.parse(localStorage.getItem("orders")) || [];
+        const filteredOrders = orders.filter(
+          (order) =>
+            order.customer.toLowerCase().includes(query) ||
+            order.orderId.toString().includes(query)
+        );
+        displayOrders(filteredOrders);
+      }
+
+      // ✅ Capitalize first letter for status display
+      function capitalize(str) {
+        return str.charAt(0).toUpperCase() + str.slice(1);
+      }
+    </script>
+  </body>
+</html>
